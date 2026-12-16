@@ -1,0 +1,35 @@
+{
+  "mode": "generation",
+  "transparent_background": true,
+  "base": "Create ONE beautiful flat 2D carpet texture asset for a medieval winter castle game. Strict perfectly orthographic top-down plan view, zero perspective, no room, no floor, no lighting cast outside the rug, no text. Matte woven wool and fine embroidery, elegant intricate botanical arabesques and a clean gold ornamental border, rich jewel colours. A real complete rug with tasteful fringe and crisp clean silhouette, genuinely transparent background. No mockup, no 3D folded carpet, no circles of disconnected wheels, no giant radial starburst. Keep the whole rug visible. The image is used directly as a horizontal game texture: preserve the design proportions and keep the ornament balanced. ",
+  "specs": [
+    [
+      "runner",
+      "An extremely long narrow BURGUNDY and antique GOLD corridor runner. Actual rug silhouette ratio width:length 1:5. Portrait composition; if the canvas is wider, leave TRANSPARENT side margins instead of widening the rug. Six small balanced floral medallions along the long axis, connected by vines; a continuous elegant double gold border running along both long edges. Complete short fringes at both ends."
+    ],
+    [
+      "burgundy",
+      "A rectangular burgundy, oxblood red, cream and antique gold royal banquet-room carpet. Rug ratio width:height 3:2, landscape composition. An ornate central small floral rosette with vines and small winter botanical motifs repeated naturally, layered narrow borders, discreet fringe only along the two short sides."
+    ],
+    [
+      "sapphire",
+      "A rectangular deep SAPPHIRE BLUE, ivory and antique gold royal bedroom carpet. Rug ratio width:height 3:2, landscape composition. Beautiful balanced floral arabesques, one refined central botanical medallion and ornamental leaf border; many small embroidered flowers, no giant radial rays. Short cream fringe along the short sides."
+    ],
+    [
+      "emerald",
+      "A graceful OVAL emerald green, teal, burgundy and antique gold music-room carpet. Full rug silhouette ratio width:height 3:2. Landscape composition. Symmetrical winding floral vines, small ivory flowers, restrained burgundy accents and fine gold edge. Genuine transparent corners outside the oval, soft short woven fringe."
+    ],
+    [
+      "nursery",
+      "A perfectly ROUND children's royal castle carpet. Square canvas. Gentle but saturated lilac, aqua, coral pink, warm cream and small gold details, with embroidered little flowers, snowflakes and tiny crown motifs around a calm centre. Beautiful sophisticated storybook textile rather than a cartoon face. All proportions circular, short soft fringe around the entire circle, transparent outside."
+    ],
+    [
+      "celestial",
+      "A perfectly ROUND medieval observatory carpet. Square canvas. Deep midnight blue, antique gold, emerald accents and ivory. A tasteful small eight-point compass rose in the centre, small stars and constellations scattered in a balanced pattern and thin circular ornamental borders. Elegant woven textile; every circle must be truly circular. Transparent outside its short fringe."
+    ],
+    [
+      "ivory",
+      "A small rectangular ivory and turquoise castle bathroom rug, ratio width:height 3:2, landscape composition. Delicate embroidered teal botanical vines and gold little flowers, restrained elegant border, woven cream centre, neat fringe at both short ends. Calm bright palette. Entire carpet flat on transparent background."
+    ]
+  ]
+}

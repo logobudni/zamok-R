@@ -1,0 +1,156 @@
+{
+  "ui-icons.png": {
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1431835,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      23,
+      16,
+      990,
+      977
+    ],
+    "backgroundSize": [
+      103.434,
+      104.811
+    ],
+    "backgroundPosition": [
+      67.647,
+      34.043
+    ]
+  },
+  "ui-panel.png": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 1995557,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      13,
+      10,
+      1421,
+      1058
+    ],
+    "backgroundSize": [
+      101.9,
+      102.647
+    ],
+    "backgroundPosition": [
+      48.148,
+      35.714
+    ]
+  },
+  "ui-plaque.png": {
+    "width": 1024,
+    "height": 341,
+    "bytes": 421580,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      10,
+      39,
+      1002,
+      257
+    ],
+    "backgroundSize": [
+      102.196,
+      132.685
+    ],
+    "backgroundPosition": [
+      45.455,
+      46.429
+    ]
+  },
+  "ui-primary.png": {
+    "width": 1024,
+    "height": 341,
+    "bytes": 397193,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      41,
+      47,
+      940,
+      243
+    ],
+    "backgroundSize": [
+      108.936,
+      140.329
+    ],
+    "backgroundPosition": [
+      48.81,
+      47.959
+    ]
+  },
+  "ui-round.png": {
+    "width": 512,
+    "height": 512,
+    "bytes": 295568,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      36,
+      24,
+      432,
+      467
+    ],
+    "backgroundSize": [
+      118.519,
+      109.636
+    ],
+    "backgroundPosition": [
+      45,
+      53.333
+    ]
+  },
+  "ui-secondary.png": {
+    "width": 1024,
+    "height": 341,
+    "bytes": 390868,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      27,
+      48,
+      966,
+      238
+    ],
+    "backgroundSize": [
+      106.004,
+      143.277
+    ],
+    "backgroundPosition": [
+      46.552,
+      46.602
+    ]
+  },
+  "ui-wordmark.png": {
+    "width": 1024,
+    "height": 512,
+    "bytes": 724639,
+    "depth": 8,
+    "type": 6,
+    "interlace": 0,
+    "bounds": [
+      5,
+      24,
+      998,
+      445
+    ],
+    "backgroundSize": [
+      102.605,
+      115.056
+    ],
+    "backgroundPosition": [
+      19.231,
+      35.821
+    ]
+  }
+}

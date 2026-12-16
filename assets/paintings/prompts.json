@@ -1,0 +1,13 @@
+{
+  "mode": "generation",
+  "prompts": [
+    [
+      "winter-valley",
+      "Create one original beautiful 2D oil painting artwork to be hung inside an ornate 3D frame in a royal medieval fairytale castle game. Landscape composition aspect ratio 3:2, edge-to-edge PAINTING ONLY, no frame, no wall, no room, no text or signature. A luminous winter valley at sunrise: an elegant ivory castle with slender sapphire-roofed towers on a distant hill, a stone bridge across a turquoise half-frozen river, snow-laden firs, tiny amber windows, pink-gold clouds and deep blue mountain silhouettes. Rich emerald, sapphire, burgundy accents and warm antique gold light. Romantic hand-painted brushwork, subtle canvas texture, sophisticated storybook mood, clear readable depth at game-camera distance. Balanced composition with the bridge leading toward the castle, no people, no lettering."
+    ],
+    [
+      "royal-garden",
+      "Create one original beautiful 2D oil painting artwork to be hung inside an ornate 3D frame in a royal medieval fairytale castle game. Landscape composition aspect ratio 3:2, edge-to-edge PAINTING ONLY, no frame, no wall, no room, no text or signature. An enchanted royal garden in late summer: a graceful white stone fountain surrounded by roses, blue delphiniums, golden lilies, tall leafy plants and emerald cypress trees, a white peacock beside the fountain, distant elegant castle arches and sunlit hills. Rich jewel greens, coral pink, lavender, ivory and antique gold sunlight. Romantic painterly brushwork with subtle canvas texture, sophisticated storybook mood, luminous foliage and balanced readable composition from game-camera distance. No people, no lettering."
+    ]
+  ]
+}

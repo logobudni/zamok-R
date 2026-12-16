@@ -1,0 +1,113 @@
+/* Activities float over a blurred view of the room where they were opened. */
+:is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal){
+ padding:0!important;align-items:stretch;justify-content:stretch;background:#faf8edd1!important;
+ backdrop-filter:blur(18px) saturate(.85) brightness(1.06);-webkit-backdrop-filter:blur(18px) saturate(.85) brightness(1.06);
+}
+:is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal)>.modal{
+ width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+ margin:0;border:0!important;border-image:none!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none;padding:56px 5vw 28px!important;color:#174b46;
+ overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:0;
+}
+:is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal)>.modal::before{display:none!important}
+:is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal) .modal-scroll{min-height:0;flex:1;max-height:none!important;padding:0 10px 12px;overflow:auto}
+:is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal)>.modal>.close{top:12px;right:18px;z-index:10}
+:is(#seasonalModal,#discoveryModal) :is(.seasonal-stage,.discovery-stage){border:0;background:transparent;box-shadow:none}
+#speechModal .speech-board{background:transparent!important;border:0;box-shadow:none}
+#speechModal :is(#speechActivityTitle,#speechPrompt,.speech-topline,.speech-progress-row,.speech-feedback,.speech-success h3),
+#speechJournal :is(#speechJournalTitle,.speech-journey h3,.speech-journey p,.speech-settings legend,.speech-adult-note,.speech-credits),
+#seasonalModal :is(.seasonal-header h2,.seasonal-header p,.seasonal-position,.seasonal-side h3,.seasonal-counter,.seasonal-hint,.seasonal-complete,.seasonal-rotate-hint),
+#discoveryModal :is(.discovery-header h2,.discovery-header p,.discovery-name,.discovery-description,.discovery-count,.discovery-pager,.discovery-sources),
+#jigsawModal :is(.jigsaw-header h2,.jigsaw-header p,.jigsaw-progress-row,.jigsaw-sizes>span,.jigsaw-side small,.jigsaw-hint,.jigsaw-round-done,.jigsaw-finish h3,.jigsaw-finish p){color:#174b46!important;text-shadow:none}
+#speechJournal .speech-journey{background:transparent;border:0;box-shadow:none}
+#speechModal .battle-score{color:#174b46!important;text-shadow:none}
+#seasonalModal .seasonal-material-tip{color:#245b51;max-height:45dvh;overflow:auto}
+#discoveryModal[data-discovery-kind="menu"] .discovery-grid>button{background:transparent;border:0;box-shadow:none}
+.wood-log{width:100%;height:auto;aspect-ratio:1.75;border-radius:0;background:url('assets/seasonal/firewood-log-v1.png') center/contain no-repeat;box-shadow:none;transform:none}
+.wood-log::after{display:none}
+.seasonal-drag-ghost:has(.wood-log){background:transparent;border:0;box-shadow:none}
+.bauble-palette-scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#seasonalModal[data-seasonal-mode="tree"] .bauble-choice{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;min-height:105px;border-radius:50%}
+#seasonalModal[data-seasonal-mode="tree"] .bauble-choice[aria-pressed=true]{outline:2px solid #e8ca76;outline-offset:-4px}
+#seasonalModal[data-seasonal-mode="tree"] .bauble-choice:disabled{opacity:1}
+.seasonal-drag-ghost.bauble-choice{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+.seasonal-word-filters{display:flex;gap:6px;flex-wrap:wrap}
+.seasonal-word-filters button{border:1px solid #bca064;background:#fff7e3;border-radius:10px;padding:8px 11px;color:#285f55;font-size:15px;min-height:36px}
+.seasonal-word-filters button[aria-pressed=true]{background:#246e60;color:#fff4d6}
+@media(max-width:700px){
+ :is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal)>.modal{padding:58px 16px 18px!important}
+ :is(#speechModal,#speechJournal,#seasonalModal,#discoveryModal,#jigsawModal)>.modal>.close{top:10px;right:12px}
+ .seasonal-word-filters button{font-size:12px;padding:6px;min-height:30px}
+ #seasonalModal[data-seasonal-mode="tree"] .bauble-choice{min-height:90px}
+}
+/* Explicit row sizes keep loose 3D ornaments separate while the palette scrolls. */
+#seasonalModal[data-seasonal-mode="tree"] .seasonal-pool{grid-auto-rows:180px}
+#seasonalModal[data-seasonal-mode="tree"] .bauble-choice{width:min(100%,180px);height:180px;min-height:0;justify-self:center;align-self:start;aspect-ratio:auto}
+.seasonal-counter{flex-wrap:wrap;gap:6px;line-height:1.3}
+.seasonal-counter h3{min-width:0}
+@media(max-width:700px){#seasonalModal[data-seasonal-mode="tree"] .seasonal-pool{grid-auto-rows:100px}#seasonalModal[data-seasonal-mode="tree"] .bauble-choice{width:100%;height:100px;min-height:0}}
+
+/* Counters sit directly on the blurred room, including their changing numbers. */
+#speechModal .battle-score,#speechModal .battle-score span{color:#174b46!important;text-shadow:none}
+/* Dark artwork needs a light silhouette against the room backdrop. */
+.word-art[src$="/panther.png"]{filter:drop-shadow(0 0 2px #fff9db) drop-shadow(0 0 10px #fff4d8c9)!important}
+/* Compact controls give the pictures the main part of the screen. */
+#speechModal>.modal{padding:16px 3vw!important}
+#speechModal #speechActivityTitle{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#speechModal :is(#speechRoom,#speechPosition){display:none!important}
+.speech-game-toolbar{display:flex;align-items:center;gap:18px;padding-right:60px;flex-wrap:wrap;min-height:44px}
+.speech-game-toolbar .speech-topline{padding:0;margin-right:auto}
+.speech-game-toolbar .speech-progress-row{margin:0;flex:none}
+.speech-game-toolbar .speech-material-wrap{margin:0;padding:0;flex:none}
+#speechModal .speech-progress{margin:9px 0;height:4px}
+#speechModal #speechPrompt{margin:8px 0 10px;font-size:clamp(18px,1.5vw,25px);line-height:1.35}
+#speechModal .speech-home{width:160px;font-size:15px;padding:10px 32px}
+#speechModal #speechMaterialBtn{font-size:15px;padding:8px 15px;min-height:36px}
+#speechModal #speechBoard{padding:10px 0;min-height:0;container-type:inline-size}
+#speechBoard .memory-settings{margin-bottom:10px}
+#speechBoard .dobble-cards{gap:20px;padding:0;flex-wrap:nowrap}
+#speechBoard .dobble-card{width:min(calc(50cqw - 14px),calc(100dvh - 205px));max-width:none}
+#speechBoard .dobble-card button{width:27%;height:27%}
+#speechBoard .dobble-cards[data-count="7"] .dobble-card button{width:24%;height:24%}
+#speechBoard .sort-pool{gap:14px;margin:6px 0 20px;width:100%}
+#speechBoard .sort-pool .puzzle-piece{width:clamp(120px,12vw,180px);height:clamp(120px,12vw,180px)}
+#speechBoard .syllable-groups{width:100%;gap:16px}
+#speechBoard .syllable-group{min-height:clamp(190px,25vh,290px)}
+#speechBoard .sorted-pictures .puzzle-piece{width:95px;height:95px}
+#speechBoard .picture-sudoku{width:min(650px,95cqw,calc(100dvh - 290px));max-width:none}
+#speechBoard .sudoku-pool .puzzle-piece{width:110px;height:110px}
+#speechBoard .sudoku-pool .word-art{width:100%;height:100%;object-fit:contain}
+#speechBoard .tic-grid{width:min(760px,95cqw,calc(100dvh - 190px))}
+#speechBoard .tic-grid .word-art{max-height:none}
+#speechBoard .battle-grid{width:min(820px,95cqw,calc(100dvh - 190px));max-width:none}
+#speechBoard .transform-picture .word-art{width:clamp(260px,28vw,380px);height:clamp(280px,32vw,400px)}
+#speechBoard .transform-picture.is-many .word-art{width:clamp(170px,20vw,260px);height:clamp(190px,22vw,280px)}
+#speechBoard .count-pictures .word-art{width:clamp(145px,16vw,230px);height:clamp(160px,18vw,250px)}
+#speechBoard .chain-cards .word-art{width:clamp(125px,14vw,210px);height:clamp(145px,16vw,225px)}
+#speechBoard.mode-chain>p{color:#174b46}
+@media(max-width:700px){
+ #speechModal>.modal{padding:14px 12px!important}
+ .speech-game-toolbar{gap:8px;padding-right:44px}
+ .speech-game-toolbar .speech-material-wrap{margin-left:auto}
+ #speechModal .speech-home{width:136px;font-size:13px}
+ #speechModal #speechMaterialBtn{font-size:13px;padding:7px 10px}
+ #speechModal #speechPrompt{font-size:18px;margin-top:8px}
+ #speechBoard .dobble-cards{flex-wrap:wrap;gap:12px}
+ #speechBoard .dobble-card{width:min(92cqw,calc(50dvh - 80px));min-width:240px}
+ #speechBoard .sort-pool{gap:10px}
+ #speechBoard .sort-pool .puzzle-piece{width:calc(33.333% - 8px);height:auto;aspect-ratio:1}
+ #speechBoard .sorted-pictures .puzzle-piece{width:75px;height:75px}
+ #speechBoard .syllable-groups{gap:10px}
+ #speechBoard .syllable-group{min-height:180px}
+ #speechBoard .transform-picture .word-art{width:240px;height:270px}
+ #speechBoard .transform-picture.is-many .word-art{width:140px;height:165px}
+ #speechBoard .count-pictures .word-art{width:130px;height:145px}
+ #speechBoard .chain-cards{gap:10px;flex-wrap:wrap}
+ #speechBoard .chain-cards .word-art{width:100px;height:115px}
+ #speechBoard .sudoku-pool .puzzle-piece{width:75px;height:75px}
+}
+/* Keep game names in the catalogue and accessible dialog labels, not above the play area. */
+:is(#seasonalModal,#discoveryModal,#jigsawModal) :is(.seasonal-header h2,.seasonal-position,.discovery-header h2,.jigsaw-header h2){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#seasonalModal .seasonal-rotate-hint{display:none}
+#speechModal .speech-material-tip{width:min(420px,calc(100vw - 40px));max-height:45dvh}
+.picture-drag-ghost{width:clamp(110px,12vw,160px);height:clamp(110px,12vw,160px)}

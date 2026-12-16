@@ -1,0 +1,25 @@
+import {batchStatic} from './geometry-batch.js';
+import * as THREE from './vendor/three.module.js';
+import {words} from './speech-data.js?v=care-world-1';
+import {newRace,openRaceCard} from './race-state.js';
+import {buildDetailedHorse} from './horse-model.js?v=yard-1';
+import {RACE_YARD} from './royal-stables.js?v=yard-1';
+export function initHorseTournament({parent,scale,block,getAppearance,onOpen,onClose}){
+ const $=s=>document.querySelector(s),host=$('#racePanel'),root=new THREE.Group(),mounts=new THREE.Group();root.name='Courtyard horse tournament';root.position.set(RACE_YARD.x,0,RACE_YARD.z);root.scale.set(1/scale,1,1/scale);parent.add(root);root.add(mounts);
+ let horses=[],active=false,motion=null,state,scores=[0,0],pictures=[],onComplete=()=>{},heat=1,time=0;
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85}),wood=mat('#654730'),gold=mat('#c5a35b'),snow=mat('#eef4ed'),soil=mat('#b79b74'),teal=mat('#267b78'),berry=mat('#b4415c');
+ const box=(m,x,y,z,w,h,d)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.receiveShadow=true;root.add(o);return o;};
+ box(snow,0,.2,0,33,.2,12);for(const z of [-2.4,2.4]){box(soil,0,.32,z,30,.08,3.8);for(let n=0;n<=5;n++)box(gold,-12+n*4.8,.37,z,.06,.02,3.8);}
+ for(const z of [-5.7,5.7]){for(let x=-16;x<=16;x+=4)box(wood,x,1.1,z,.16,2,.16);for(const y of [.8,1.5])box(wood,0,y,z,32,.12,.12);}
+ for(const x of [-15,15])for(const z of [-5.5,5.5]){box(gold,x,2,z,.12,3.6,.12);box(x>0?berry:teal,x+.4,3.1,z,.8,.7,.045);}
+ batchStatic(root,o=>o.parent===root);
+ function build(riders=false){horses.forEach(h=>h.dispose());mounts.clear();const app=riders?getAppearance():null;horses=[buildDetailedHorse({color:'#875332',cloth:'#247980',rider:app}),buildDetailedHorse({color:'#d2c4ac',cloth:'#ad3d59',rider:riders?{type:app.type==='girl'?'boy':'girl',skin:0}:null})];horses.forEach((h,i)=>{h.root.scale.setScalar(1.35);h.root.position.set(-12,.4,i? -2.4:2.4);mounts.add(h.root);});}
+ build();
+ const picture=w=>`<img src="assets/speech/${w.position}/${w.id}.png" alt="">`;
+ function render(){host.dataset.racePositions=state.positions.join(',');host.dataset.raceWins=scores.join(',');$('#raceScore').textContent=`Заезд ${heat} · победы ${scores[0]} : ${scores[1]}`;$('#raceBadges').innerHTML=pictures.map((w,i)=>`<span>${picture(w)}<b>${i?'Соперник':'Твой герой'}</b></span>`).join('');$('#raceCards').innerHTML=state.deck.map((side,i)=>`<button data-race-card="${i}" aria-label="${state.opened.includes(i)?'Открытая карточка '+(i+1):'Открыть карточку '+(i+1)}" ${state.opened.includes(i)||motion||state.winner!==null?'disabled':''} data-opened="${state.opened.includes(i)}">${state.opened.includes(i)?picture(pictures[side]):`<span class="race-card-number" aria-hidden="true">${i+1}</span>`}</button>`).join('');$('#raceNext').hidden=state.winner===null;$('#raceNext').disabled=!!motion;$('#raceNext').textContent=scores.some(n=>n>=2)?'Новый турнир':'Следующий заезд';}
+ function nextHeat(){state=newRace();motion=null;horses.forEach((h,i)=>h.root.position.set(-12,.4,i? -2.4:2.4));$('#raceHint').textContent='Выбери номер, открой карточку и назови картинку.';render();}
+ $('#raceCards').onclick=e=>{const b=e.target.closest('[data-race-card]');if(!b||b.disabled||motion)return;const previous=state,next=openRaceCard(state,+b.dataset.raceCard);if(next===state)return;state=next;const side=state.deck[+b.dataset.raceCard];motion={side,from:-12+previous.positions[side]*4.8,to:-12+state.positions[side]*4.8,time:0};$('#raceHint').textContent='Назови картинку вслух.';render();};
+ $('#raceNext').onclick=()=>{if(scores.some(n=>n>=2)){scores=[0,0];heat=1;}else heat++;nextHeat();};$('#raceBack').onclick=close;
+ function close(){if(!active)return;active=false;host.hidden=true;motion=null;onClose?.();}
+ return {root,focus:new THREE.Vector3(RACE_YARD.x*scale,2.2,RACE_YARD.z*scale),get active(){return active;},open({position='both',onComplete:complete}={}){onOpen?.();onComplete=complete||(()=>{});active=true;host.hidden=false;const pool=words.filter(w=>position==='both'||w.position===position),a=Math.floor(Math.random()*pool.length);pictures=[pool[a],pool[(a+7)%pool.length]];scores=[0,0];heat=1;build(true);$('#raceMaterialText').textContent=pictures.map(w=>w.name).join(' · ');nextHeat();},close,update(dt){time+=dt;if(!active||!motion)return;motion.time+=dt;const p=Math.min(1,motion.time/1.35),e=p*p*(3-2*p),h=horses[motion.side];h.root.position.x=motion.from+(motion.to-motion.from)*e;h.root.position.y=.4+Math.abs(Math.sin(p*Math.PI*4))*.1;h.legs.forEach((l,i)=>{l.rotation.z=Math.sin(p*Math.PI*6+i%2*Math.PI)*.38;h.knees[i].rotation.z=Math.max(0,Math.sin(p*Math.PI*6+i%2*Math.PI))*.45;});if(p===1){h.root.position.y=.4;h.legs.forEach((l,i)=>{l.rotation.z=0;h.knees[i].rotation.z=0;});motion=null;if(state.winner!==null){scores[state.winner]++;const final=scores[state.winner]>=2;$('#raceHint').textContent=(state.winner===0?'Твой герой выиграл':'Соперник выиграл')+(final?' турнир!':' заезд!');if(final)onComplete();}render();}}};
+}

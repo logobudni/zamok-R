@@ -1,0 +1,2 @@
+export function newRace(random=Math.random){const deck=[...Array(6).fill(0),...Array(6).fill(1)];for(let i=11;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}return {deck,opened:[],positions:[0,0],winner:null};}
+export function openRaceCard(state,card){if(!Number.isInteger(card)||card<0||card>=12||state.winner!==null||state.opened.includes(card))return state;const side=state.deck[card],positions=[...state.positions];positions[side]++;return {...state,opened:[...state.opened,card],positions,winner:positions[side]===5?side:null};}

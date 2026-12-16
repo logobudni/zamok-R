@@ -1,0 +1,94 @@
+{
+  "mouth": {
+    "source": "рот пнг-Photoroom.png",
+    "file": "mouth.png"
+  },
+  "lynx": {
+    "source": "рысь свет-Photoroom.png",
+    "file": "lynx.png"
+  },
+  "radio": {
+    "source": "радио свет-Photoroom.png",
+    "file": "radio.png"
+  },
+  "rainbow": {
+    "source": "радуга свет-Photoroom.png",
+    "file": "rainbow.png"
+  },
+  "crayfish": {
+    "source": "рак свет-Photoroom.png",
+    "file": "crayfish.png"
+  },
+  "frame": {
+    "source": "рама картина свет-Photoroom.png",
+    "file": "frame.png"
+  },
+  "shell": {
+    "source": "ракушка свет-Photoroom.png",
+    "file": "shell.png"
+  },
+  "sink": {
+    "source": "раковина свет-Photoroom.png",
+    "file": "sink.png"
+  },
+  "racket": {
+    "source": "ракетка свет-Photoroom.png",
+    "file": "racket.png"
+  },
+  "rocket": {
+    "source": "ракета свет-Photoroom.png",
+    "file": "rocket.png"
+  },
+  "comb": {
+    "source": "расчёска свет-Photoroom.png",
+    "file": "comb.png"
+  },
+  "robot": {
+    "source": "робот свет-Photoroom.png",
+    "file": "robot.png"
+  },
+  "horns": {
+    "source": "рога свет-Photoroom.png",
+    "file": "horns.png"
+  },
+  "rose": {
+    "source": "роза свет-Photoroom-2.png",
+    "file": "rose.png"
+  },
+  "skates": {
+    "source": "ролики пнг-Photoroom.png",
+    "file": "skates.png"
+  },
+  "diamond": {
+    "source": "ромб свет-Photoroom.png",
+    "file": "diamond.png"
+  },
+  "shirt": {
+    "source": "рубашка свет-Photoroom.png",
+    "file": "shirt.png"
+  },
+  "ruby": {
+    "source": "рубин свет-Photoroom.png",
+    "file": "ruby.png"
+  },
+  "ruble": {
+    "source": "рубль свет-Photoroom-2.png",
+    "file": "ruble.png"
+  },
+  "fish": {
+    "source": "рыба свет-Photoroom.png",
+    "file": "fish.png"
+  },
+  "pen": {
+    "source": "ручка свет-Photoroom.png",
+    "file": "pen.png"
+  },
+  "fisherman": {
+    "source": "рыбак свет-Photoroom.png",
+    "file": "fisherman.png"
+  },
+  "market": {
+    "source": "рынок свет-Photoroom.png",
+    "file": "market.png"
+  }
+}

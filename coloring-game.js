@@ -1,0 +1,24 @@
+import {floodFill} from './coloring-fill.js';
+const scenes=[['robot','Робот и ракета','Робот, ракета, розы.'],['unicorn','Новогодний единорог','Корона, кукуруза, единорог.'],['animals','Праздник в саду','Рысь, корова, сорока, гора, корона.']];
+const colors=[['Красный','#e45058'],['Оранжевый','#f29c38'],['Жёлтый','#f5d652'],['Зелёный','#54a878'],['Голубой','#70c6e8'],['Синий','#476caf'],['Фиолетовый','#9c79c3'],['Розовый','#eba2be'],['Коричневый','#996c4e'],['Серый','#9aa8ad'],['Белый','#ffffff'],['Чёрный','#29333b']];
+export function initColoringGame({closeModal}){
+ const $=s=>document.querySelector(s),host=$('#coloringModal'),canvas=$('#coloringCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),drafts=new Map(),painted=new Set();let current=0,selected=0,original,mask,history=[],ready=false,serial=0,complete=()=>{},cursor=[.5,.5];
+ $('#coloringPalette').innerHTML=colors.map(([name,color],i)=>`<button data-paint-color="${i}" style="--swatch:${color}" aria-label="${name}" aria-pressed="${i===0}"></button>`).join('');
+ $('#coloringScenes').innerHTML=scenes.map(([id,name],i)=>`<button data-coloring-scene="${i}" aria-label="${name}" aria-pressed="${i===0}"><img src="assets/coloring/${id}.png" alt=""></button>`).join('');
+ function status(s){$('#coloringHint').textContent=s;}
+ function controls(){$('#coloringUndo').disabled=!history.length;$('#coloringSave').disabled=!ready;}
+ function keep(){if(ready)drafts.set(current,ctx.getImageData(0,0,canvas.width,canvas.height));}
+ function choose(n){keep();current=n;ready=false;history=[];controls();const version=++serial,image=new Image();status('Загружаем раскраску…');$('#coloringMaterialText').textContent=scenes[n][2];$('#coloringScenes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.coloringScene===n)));
+ image.onload=()=>{if(version!==serial)return;canvas.width=canvas.height=960;ctx.fillStyle='#fff';ctx.fillRect(0,0,960,960);ctx.drawImage(image,0,0,960,960);original=ctx.getImageData(0,0,960,960);mask=new Uint8Array(960*960);for(let p=0;p<mask.length;p++)mask[p]=(original.data[p*4]+original.data[p*4+1]+original.data[p*4+2])/3<185?1:0;if(drafts.has(n))ctx.putImageData(drafts.get(n),0,0);ready=true;controls();status('Выбери цвет и нажми внутри контура.');canvas.setAttribute('aria-label',scenes[n][1]+'. Стрелки — переместить указатель, Enter — залить.');};image.onerror=()=>status('Не удалось загрузить рисунок. Выбери его ещё раз.');image.src=`assets/coloring/${scenes[n][0]}.png`;
+ }
+ function fill(x,y){if(!ready)return;const data=ctx.getImageData(0,0,960,960),before=new Uint8ClampedArray(data.data),hex=colors[selected][1],rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));if(!floodFill(data.data,mask,960,960,x,y,rgb)){status('Нажми внутри области или выбери другой цвет.');return;}history.push(before);if(history.length>8)history.shift();ctx.putImageData(data,0,0);painted.add(current);keep();controls();status('Готово! Можно выбрать другой цвет.');if(painted.size===scenes.length)complete();}
+ canvas.onclick=e=>{const r=canvas.getBoundingClientRect();fill((e.clientX-r.left)/r.width*960,(e.clientY-r.top)/r.height*960);};
+ canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;e.preventDefault();const step=e.shiftKey?.01:.04;if(e.key==='ArrowLeft')cursor[0]-=step;if(e.key==='ArrowRight')cursor[0]+=step;if(e.key==='ArrowUp')cursor[1]-=step;if(e.key==='ArrowDown')cursor[1]+=step;cursor=cursor.map(n=>Math.max(0,Math.min(.999,n)));const indicator=$('#coloringCursor');indicator.hidden=false;indicator.style.left=cursor[0]*100+'%';indicator.style.top=cursor[1]*100+'%';if(e.key==='Enter'||e.key===' ')fill(cursor[0]*960,cursor[1]*960);};canvas.onblur=()=>$('#coloringCursor').hidden=true;
+ $('#coloringPalette').onclick=e=>{const b=e.target.closest('[data-paint-color]');if(!b)return;selected=+b.dataset.paintColor;$('#coloringPalette').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};
+ $('#coloringScenes').onclick=e=>{const b=e.target.closest('[data-coloring-scene]');if(b)choose(+b.dataset.coloringScene);};
+ $('#coloringUndo').onclick=()=>{if(history.length){ctx.putImageData(new ImageData(history.pop(),960,960),0,0);keep();controls();status('Последний цвет отменён.');}};
+ $('#coloringReset').onclick=()=>{if(!ready)return;history.push(new Uint8ClampedArray(ctx.getImageData(0,0,960,960).data));if(history.length>8)history.shift();ctx.putImageData(original,0,0);keep();controls();status('Раскраску можно начать заново.');};
+ $('#coloringSave').onclick=()=>{if(!ready)return;const a=document.createElement('a');a.download='novogodnyaya-raskraska-'+scenes[current][0]+'.png';a.href=canvas.toDataURL('image/png');a.click();};
+ $('#coloringBack').onclick=closeModal;
+ return {open({onComplete}={}){complete=onComplete||(()=>{});if(!original)choose(0);else{ready=true;controls();}},close(){keep();}};
+}

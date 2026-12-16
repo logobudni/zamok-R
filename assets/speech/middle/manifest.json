@@ -1,0 +1,117 @@
+{
+  "magpie": {
+    "source": "сорока.png",
+    "file": "magpie.png",
+    "backgroundRemoved": true
+  },
+  "cockroach": {
+    "source": "таракан.png",
+    "file": "cockroach.png",
+    "backgroundRemoved": true
+  },
+  "currant": {
+    "source": "смородина.png",
+    "file": "currant.png",
+    "backgroundRemoved": true
+  },
+  "sundress": {
+    "source": "сарафан.png",
+    "file": "sundress.png",
+    "backgroundRemoved": true
+  },
+  "pyramid": {
+    "source": "пирамидка пнг-Photoroom.png",
+    "file": "pyramid.png",
+    "backgroundRemoved": false
+  },
+  "pirate": {
+    "source": "пират.png",
+    "file": "pirate.png",
+    "backgroundRemoved": true
+  },
+  "feather": {
+    "source": "перо.png",
+    "file": "feather.png",
+    "backgroundRemoved": true
+  },
+  "panther": {
+    "source": "пантера.png",
+    "file": "panther.png",
+    "backgroundRemoved": true
+  },
+  "drum": {
+    "source": "барабан пнг-Photoroom.png",
+    "file": "drum.png",
+    "backgroundRemoved": false
+  },
+  "ram": {
+    "source": "баран с рогами.png",
+    "file": "ram.png",
+    "backgroundRemoved": true
+  },
+  "guitar": {
+    "source": "гитара.png",
+    "file": "guitar.png",
+    "backgroundRemoved": true
+  },
+  "mountain": {
+    "source": "гора свет-Photoroom.png",
+    "file": "mountain.png",
+    "backgroundRemoved": false
+  },
+  "camera": {
+    "source": "камера.png",
+    "file": "camera.png",
+    "backgroundRemoved": true
+  },
+  "headlights": {
+    "source": "машина фары.png",
+    "file": "headlights.png",
+    "backgroundRemoved": true
+  },
+  "ant": {
+    "source": "мкравей.png",
+    "file": "ant.png",
+    "backgroundRemoved": true
+  },
+  "burrow": {
+    "source": "нора.png",
+    "file": "burrow.png",
+    "backgroundRemoved": true
+  },
+  "box": {
+    "source": "открытая коробка.png",
+    "file": "box.png",
+    "backgroundRemoved": true
+  },
+  "rhino": {
+    "source": "носорог.png",
+    "file": "rhino.png",
+    "backgroundRemoved": true
+  },
+  "corn": {
+    "source": "кукуруза.png",
+    "file": "corn.png",
+    "backgroundRemoved": true
+  },
+  "crown": {
+    "source": "корона-Photoroom.png",
+    "file": "crown.png",
+    "backgroundRemoved": false
+  },
+  "kangaroo": {
+    "source": "кенгуру.png",
+    "file": "kangaroo.png",
+    "backgroundRemoved": true
+  },
+  "cow": {
+    "source": "корова.png",
+    "file": "cow.png",
+    "backgroundRemoved": true
+  },
+  "road": {
+    "source": "дорога.png",
+    "file": "road.png",
+    "backgroundRemoved": true
+  }
+}

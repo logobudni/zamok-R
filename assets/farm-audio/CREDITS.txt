@@ -1,0 +1,16 @@
+Recorded animal sounds from the Tux Paint Stamps / Childsplay collection.
+
+Copyright 2002-2005 Stas Zytkiewicz and Childsplay contributors.
+Adapted for Tux Paint by Pere Pujal i Carabantes.
+License: GNU GPL, as documented in the collection contributors list.
+https://tuxpaint.org/docs/tuxpaint-stamps-CONTRIBUTORS.php
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Sources (original OGG files are included alongside the WAV files):
+https://tuxpaint.org/stamps/stamps/animals/mammals/bovines/cow.ogg
+https://tuxpaint.org/stamps/stamps/animals/mammals/bovines/ram.ogg
+https://tuxpaint.org/stamps/stamps/animals/mammals/equines/horse.ogg
+https://tuxpaint.org/stamps/stamps/animals/mammals/lagomorphs/rabbit.ogg
+
+Changes: mono WAV conversion, short excerpt, filtering, gentle loudness normalization and fade in/out.
+The audio adaptations are distributed under the same GNU GPL license.
