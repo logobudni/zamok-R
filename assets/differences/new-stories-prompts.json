@@ -1,0 +1,36 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "size": "1536x1024",
+  "style": "One full-bleed cohesive children’s picture-book illustration; polished hand-painted textures, clear medium-size details, logical real-world objects. No captions, text, markers, UI or frames. No castle, scarves, roses or winter decorations.",
+  "implementation": "Each alternate is composited only inside its five registered regions; the rest of both cards uses the original image.",
+  "scenes": [
+    {
+      "id": "bakery",
+      "base_prompt": "A warm neighborhood bakery in morning light. Open arched window with a small blue bird on its inner sill; kind woman rolling dough in a plain teal apron with one rectangular pocket; cream oven with a red quilted oven mitten hanging from its brass hook; flour jars, wall clock, three baguettes in wicker basket, exactly three separated croissants on a white oval plate, cherry lattice pie with a leaf-shaped pastry garnish and blue-striped folded towel. Natural hands, realistic placement and warm wooden counter.",
+      "edit_prompts": [
+        "Preserve exact framing, dimensions, all geometry, lighting, faces and textures. Remove the blue bird, add one embroidered gold sun on the apron pocket, remove only the red oven mitten leaving its brass hook, remove only the middle croissant leaving two, replace the leaf pastry on the pie with a heart. No other changes.",
+        "One correction only: replace the little leaf pastry garnish in the center of the pie with an unmistakable golden five-pointed star pastry cookie. Five distinct points, no leaf veins. Preserve the empty windowsill, sun embroidery, empty oven hook, exactly two croissants and all other details."
+      ],
+      "base": "bakery-scene.png",
+      "alternate": "bakery-changes.png"
+    },
+    {
+      "id": "beach",
+      "base_prompt": "A coherent real-world family day on a summer beach. Turquoise sea, small white-sailed boat with red pennant, white gull, blue-and-white beach umbrella, folded chair, child in yellow sunhat building a two-tower sandcastle with arched doorway, yellow bucket with blue handle. Orange backpack with white fish badge; yellow shovel next to it. Red crab and three separated shells (spiral, fan and clam) in foreground. Green-and-white ball with a white star. Natural believable anatomy and readable proportions.",
+      "edit_prompts": [
+        "Preserve exact camera, layout, child, shadows and textures. Remove only the spiral shell and restore sand; remove only the yellow shovel; replace the white fish badge on the backpack with a white anchor; change only the bucket handle from blue to red without changing its shape; turn the central sandcastle arch into a rectangular doorway with flat lintel. No other changes."
+      ],
+      "base": "beach-scene.png",
+      "alternate": "beach-changes.png"
+    },
+    {
+      "id": "studio",
+      "base_prompt": "A believable sunny artist studio without people. Large window with leafy trees, potted plant, wooden worktable with jar holding exactly three paintbrushes, an oval wooden palette with exactly five blue, green, yellow, red and white blobs of paint, and a paper roll. Easel with framed painting of three green hills, winding river and one white cloud in blue sky. Orange cat asleep on wooden chair, two closed eyes visible. Isolated red pencil lying on lower-left floor. Large round woven rug with three dark green concentric rings. Naturally arranged art supplies and attractive gouache textures.",
+      "edit_prompts": [
+        "Preserve exact dimensions, framing, all positions, lighting, room and rug rings. Remove only the thin center paintbrush, keeping the other two brushes and jar. Change only the white palette blob to purple. Replace only the painting’s white cloud with a yellow sun with short rays. Remove only the red floor pencil and restore wood grain. Open only the curled cat’s two eyes, green with pupils and highlights, retaining its exact pose. No other changes."
+      ],
+      "base": "studio-scene.png",
+      "alternate": "studio-changes.png"
+    }
+  ]
+}
