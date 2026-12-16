@@ -33,7 +33,7 @@ import {characterCatalog,createCharacter,disposeCharacter,animateCharacter} from
 
 import {icon,roomIcon} from './ui-art.js?v=oral-repair-1';
 import {activities,positions} from './speech-data.js?v=cake-kitchen-2';
-import {initSpeech} from './speech.js?v=cake-kitchen-2';
+import {initSpeech} from './speech.js?v=new-stories-2';
 
 let careController=null,fortressController=null,coloringController=null,raceController=null,differenceController=null,rinkController=null;
 initActivitySpace();
