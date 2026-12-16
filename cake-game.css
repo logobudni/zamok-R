@@ -4,3 +4,14 @@
 .cake-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#careModal .cake-tabs button{font-size:13px;padding:8px 3px}.cake-options{padding-bottom:6px}
 
 .cake-picture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#careModal .cake-picture-grid button{padding:4px;min-height:0;aspect-ratio:1;border:2px solid #d5c7a6;border-radius:15px;overflow:hidden;background:#fff7e7}#careModal .cake-picture-grid button img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px;pointer-events:none}#careModal .cake-picture-grid button[aria-pressed=true]{border-color:#477463;box-shadow:0 0 0 2px #477463;background:#d8e6d9}#careModal .cake-picture-grid button[aria-pressed=true] img{opacity:.85}@media(max-width:600px){.cake-picture-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
+
+/* Contrast for pale cream and transparent PNG previews. */
+#careModal[data-care-kind="cake"],#careModal[data-care-kind="cake"]>.care-modal{background:#bdc9b9!important}
+#careModal[data-care-kind="cake"] .care-header>div{background:#24564bf5;border-color:#1d483f;color:#fff3d4}
+#careModal[data-care-kind="cake"] .care-header h2,#careModal[data-care-kind="cake"] #careRoom{color:#fff3d4!important}
+#careModal .cake-panel{background:#f5ecd8;border-color:#a5b39a;box-shadow:0 12px 40px #183d3540;color:#244b42}
+#careModal .cake-panel h4{color:#315d50}#careModal .cake-tip,#careModal .cake-design-hint{color:#596a56!important}
+#careModal .cake-picture-grid button{display:grid;place-items:center;padding:5px;background:#d6e2d5;border-color:#9bb39f}
+#careModal .cake-picture-grid button img{width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;border-radius:0;opacity:1!important}
+#careModal .cake-picture-grid button[aria-pressed=true]{background:#b4cfb9;border-color:#245e4d;box-shadow:0 0 0 2px #245e4d}
+.cake-help{background:#214e43ee;color:#fff3d4}.cake-panel-title span{color:#55725c}.cake-help,.cake-panel{backdrop-filter:none}

@@ -1,4 +1,4 @@
-import {mountCakeGame} from './cake-game.js?v=graphics-8';
+import {mountCakeGame} from './cake-game.js?v=centered-png-1';
 import {mountCleaningGame} from './cleaning-game.js?v=graphics-8';
 import * as THREE from './vendor/three.module.js';
 import {words} from './speech-data.js?v=cake-kitchen-2';

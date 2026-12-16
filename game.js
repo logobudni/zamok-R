@@ -1,11 +1,12 @@
+import {isAtRink,outdoorTaskAt} from './outdoor-context.js?v=1';
 import {polishWorldMaterials,organicPineGeometry} from './graphics-polish.js?v=1';
 import {addCastleExterior} from './castle-exterior.js?v=1';
 import {initWorldSeasons} from './world-seasons.js?v=graphics-8';
 import {buildEcoFarm} from './eco-farm.js?v=animal-homes-1';
-import {initCareGames} from './care-games.js?v=animal-names-1';
-import {buildRoyalStables} from './royal-stables.js?v=yard-1';
+import {initCareGames} from './care-games.js?v=context-thumbs-1';
+import {buildRoyalStables,RACE_YARD} from './royal-stables.js?v=yard-1';
 import {initActivitySpace} from './activity-space.js?v=full-stage-1';
-import {initIceRink} from './ice-rink.js?v=racket-natural-2';
+import {initIceRink,RINK} from './ice-rink.js?v=racket-natural-2';
 import {initDifferenceGame} from './difference-game.js?v=new-stories-1';
 import {buildArtGallery} from './art-gallery-room.js?v=whole-scenes-1';
 import {initSnowFortress} from './snow-fortress.js?v=side-build-2';
@@ -558,10 +559,21 @@ const lowerCameraRoots=[shell,rooms,facade,stairs,upper],upperCameraRoots=[upper
 function cameraSurfaces(){return stairTravel?cameraBlockerRoots:inside?(floorLevel===0?lowerCameraRoots:upperCameraRoots):cameraBlockerRoots}
 const cameraRay=new THREE.Raycaster(),cameraAnchor=new THREE.Vector3(),cameraDesired=new THREE.Vector3();
 const cameraSightTarget=new THREE.Vector3(),cameraDirection=new THREE.Vector3();
-let doorLookLift=0;
+let doorLookLift=0,raceCameraMin=Infinity,raceCameraMax=0;
 function dampAngle(current,desired,amount){return current+Math.atan2(Math.sin(desired-current),Math.cos(desired-current))*amount}
 const fortressCamera={yaw:-2.3,pitch:.65,zoom:1};
 function updateFollowCamera(dt){
+ // The arena has its own elevated camera. Moving racers must never push it inward.
+ if(raceController?.active){
+  cameraAnchor.copy(raceController.focus);cameraYaw=dampAngle(cameraYaw,avatar.rotation.y+orbitYaw,1-Math.exp(-9*dt));
+  const pitch=THREE.MathUtils.clamp(tilt+.43,.45,1.25),distance=42*zoom;
+  cameraDesired.set(cameraAnchor.x-Math.sin(cameraYaw)*Math.cos(pitch)*distance,cameraAnchor.y+Math.sin(pitch)*distance,cameraAnchor.z-Math.cos(cameraYaw)*Math.cos(pitch)*distance);
+  if(!cameraReady){camera.position.copy(cameraDesired);cameraReady=true;}else camera.position.lerp(cameraDesired,1-Math.exp(-12*dt));
+  camera.fov=62;camera.updateProjectionMatrix();camera.lookAt(cameraAnchor);body.visible=true;
+  const actual=camera.position.distanceTo(cameraAnchor);raceCameraMin=Math.min(raceCameraMin,actual);raceCameraMax=Math.max(raceCameraMax,actual);
+  canvas.dataset.camera='race';canvas.dataset.cameraClearance=actual.toFixed(3);canvas.dataset.cameraFov='62';canvas.dataset.raceCameraRange=[raceCameraMin,raceCameraMax].map(n=>n.toFixed(3)).join(',');return;
+ }
+
  if(fortressController?.active){
   const view=fortressCamera,distance=26*view.zoom;cameraAnchor.copy(fortressController.focus);
   cameraDesired.set(cameraAnchor.x-Math.sin(view.yaw)*Math.cos(view.pitch)*distance,cameraAnchor.y+Math.sin(view.pitch)*distance,cameraAnchor.z-Math.cos(view.yaw)*Math.cos(view.pitch)*distance);
@@ -712,7 +724,7 @@ function playWaltz(){if(!audio)audio=new AudioContext();muted=false;audio.resume
 // Soft, drifting snow. One draw call, no full-screen particle effects.
 const snowCount=950,snowArr=new Float32Array(snowCount*3);for(let i=0;i<snowCount;i++){snowArr[i*3]=(rand()-.5)*95;snowArr[i*3+1]=rand()*40;snowArr[i*3+2]=(rand()-.5)*80}const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(snowArr,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:'#fffaff',size:.105,transparent:true,opacity:.7,depthWrite:false}));scene.add(snow);
 const worldSeasons=initWorldSeasons({scene,world,woodland,snow,sun,skylight,renderer,winterProps:[...winterProps,...newYearDecor.roots]});
-function placeName(){const{x,z}=avatar.position;if(floorLevel===0&&x>40&&x<59&&z>-2&&z<24)return 'Экоферма';if(floorLevel===0&&x>26&&x<43&&z>7&&z<26)return 'Двор замка';if(floorLevel===0&&Math.abs(x)<9&&z>33&&z<47)return worldSeasons.winter?'Большой каток':'Роллердром';if(floorLevel===0&&x> -12&&x< -4&&z< -12&&z> -25.3)return 'Картинная галерея';if(floorLevel===0&&Math.abs(x)<4&&z< -12&&z> -26)return 'Тронный зал';if(x<-12&&x>-18&&z>-12&&z<2)return 'Лестничная башня';if(stairTravel)return'Парадная лестница';if(floorLevel===1){if(z>2)return'Снежный балкон';if(x<-4)return z<-5?'Детская':'Королевская спальня';if(x>4)return z<-5?'Ванная':'Музыкальная гостиная';return'Лестничная галерея'}if(x>16&&x<28&&z<5&&z>-11)return'Зимний сад';if(inside){if(x<-4)return z<-5?'Королевская кухня':'Библиотека';if(x>4)return z<-5?'Обсерватория':'Столовая';return'Коридор'}if(Math.hypot(x,z)>34)return'Зимний лес';return'Двор замка'}
+function placeName(){const{x,z}=avatar.position;if(floorLevel===0&&isAtRink(avatar.position,RINK))return worldSeasons.winter?'Большой каток':'Роллердром';if(raceController?.active)return 'Конный турнир';if(floorLevel===0&&x>40&&x<59&&z>-2&&z<24)return 'Экоферма';if(floorLevel===0&&x>26&&x<43&&z>7&&z<26)return 'Двор замка';if(floorLevel===0&&x> -12&&x< -4&&z< -12&&z> -25.3)return 'Картинная галерея';if(floorLevel===0&&Math.abs(x)<4&&z< -12&&z> -26)return 'Тронный зал';if(x<-12&&x>-18&&z>-12&&z<2)return 'Лестничная башня';if(stairTravel)return'Парадная лестница';if(floorLevel===1){if(z>2)return'Снежный балкон';if(x<-4)return z<-5?'Детская':'Королевская спальня';if(x>4)return z<-5?'Ванная':'Музыкальная гостиная';return'Лестничная галерея'}if(x>16&&x<28&&z<5&&z>-11)return'Зимний сад';if(inside){if(x<-4)return z<-5?'Королевская кухня':'Библиотека';if(x>4)return z<-5?'Обсерватория':'Столовая';return'Коридор'}if(Math.hypot(x,z)>34)return'Зимний лес';return'Двор замка'}
 function doorDestination(d){const side=(avatar.position.x-d.x)*Math.sin(d.yaw)+(avatar.position.z-d.z)*Math.cos(d.yaw);return side>0?d.negative:d.positive}
 function useDoor(d){
  if(!d||doorTravel||stairTravel)return;const nx=Math.sin(d.yaw),nz=Math.cos(d.yaw),side=(avatar.position.x-d.x)*nx+(avatar.position.z-d.z)*nz>0?1:-1;
@@ -770,15 +782,15 @@ const sealArtImage=new Image();sealArtImage.onload=()=>{stationCtx.clearRect(0,0
 function refreshFortressGrid(){if(!fortressController)return;const [x0,z0]=gridPos(-25,3),[x1,z1]=gridPos(-17,11);for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)grids[0][z*N+x]=walkable(origin+x*cell,origin+z*cell,0,true)?1:0;renderer.shadowMap.needsUpdate=true;}
 let fortressView=null;
 fortressController=initSnowFortress({parent:world,scale:ROOM_SCALE,canvas,camera,player:avatar,onChange:refreshFortressGrid,onPlace:chime,onOpen:()=>{start();route=[];keys.clear();fortressView={zoom,tilt};Object.assign(fortressCamera,{yaw:angle,pitch:.65,zoom:1});drag=null;cameraPointers.clear();zoom=1;cameraReady=false;},onClose:()=>{if(fortressView){zoom=fortressView.zoom;tilt=fortressView.tilt;fortressView=null;cameraReady=false;}}});refreshFortressGrid();
-coloringController=initColoringGame({closeModal});raceController=initHorseTournament({parent:world,scale:ROOM_SCALE,block,getAppearance:()=>({...appearance}),onOpen:()=>{closeModal();fortressController?.close();rinkController?.close();start();floorLevel=0;route=[];keys.clear();avatar.position.set(27.5,.5,24);angle=Math.PI;avatar.rotation.y=angle;cameraYaw=angle;zoom=1;cameraReady=false;},onClose:()=>{keys.clear();cameraReady=false;}});differenceController=initDifferenceGame({closeModal});rinkController=initIceRink({parent:world,scale:ROOM_SCALE,canvas,camera,player:avatar,getJoystick:()=>joy,getHeading:()=>angle,setHeading:a=>{angle=a;},onCollect:()=>{coinPickupPulse=.5;chime();},onOpen:()=>{start();route=[];keys.clear();fortressController.close();floorLevel=0;zoom=1;angle=0;avatar.rotation.y=angle;cameraYaw=angle;cameraReady=false;},onClose:()=>{cameraReady=false;angle=avatar.rotation.y;cameraYaw=angle;}});
+coloringController=initColoringGame({closeModal});raceController=initHorseTournament({parent:world,scale:ROOM_SCALE,block,getAppearance:()=>({...appearance}),onOpen:()=>{closeModal();fortressController?.close();rinkController?.close();start();floorLevel=0;route=[];keys.clear();avatar.position.set(27.5,.5,24);angle=Math.PI;avatar.rotation.y=angle;cameraYaw=angle;orbitYaw=0;tilt=.17;zoom=1;raceCameraMin=Infinity;raceCameraMax=0;cameraReady=false;},onClose:()=>{keys.clear();cameraReady=false;}});differenceController=initDifferenceGame({closeModal});rinkController=initIceRink({parent:world,scale:ROOM_SCALE,canvas,camera,player:avatar,getJoystick:()=>joy,getHeading:()=>angle,setHeading:a=>{angle=a;},onCollect:()=>{coinPickupPulse=.5;chime();},onOpen:()=>{start();route=[];keys.clear();fortressController.close();floorLevel=0;zoom=1;angle=0;avatar.rotation.y=angle;cameraYaw=angle;cameraReady=false;},onClose:()=>{cameraReady=false;angle=avatar.rotation.y;cameraYaw=angle;}});
 jigsawController=initJigsawGame({closeModal,onPlace:chime,onOther:()=>{closeModal();$('#speechBtn').click();}});
 discoveryController=initDiscoveryGallery({closeModal});$('#exploreRoomBtn').onclick=()=>speechController.open($('#exploreRoomBtn').dataset.activity);
 seasonalController=initSeasonalGames({closeModal,onPlace:chime});
 careController=initCareGames({closeModal,onPlace:chime});
 speechController=initSpeech({openCare:options=>{if(stairTravel||doorTravel)return;openModal('#careModal');careController.open(options);},openFortress:()=>{document.querySelector('[data-place="15"]').click();},openRink:options=>{closeModal();rinkController.open(options);},openDifference:options=>{if(stairTravel||doorTravel)return;openModal('#differenceModal');differenceController.open(options);},openColoring:options=>{if(stairTravel||doorTravel)return;openModal('#coloringModal');coloringController.open(options);},openRace:options=>{if(stairTravel||doorTravel)return;raceController.open(options);},openModal,closeModal,start,openJigsaw:options=>{if(stairTravel||doorTravel)return;openModal('#jigsawModal');jigsawController.open(options);},openSeasonal:options=>{if(stairTravel||doorTravel)return;openModal('#seasonalModal');seasonalController.open(options);},openGallery:options=>{if(stairTravel||doorTravel)return;openModal('#discoveryModal');discoveryController.open(options);},lightCourtyardHearth:()=>courtyardHearth.setCount(10),reward:rewardSpeech,collectCoin:id=>{const key='battle-'+id;if(wallet.collected.has(key))return;wallet.collected.add(key);saveWallet();flashWallet();chime()},goTo:i=>document.querySelector(`[data-place="${i}"]`)?.click()});
 function updateAdventure(dt,time,loc){
- const taskFallback={'Лестничная башня':'ladder','Тронный зал':'count','Ванная':'cleaning','Снежный балкон':'chain'};const current=activities.find(a=>a.room===loc&&(a.id!=='tree'||worldSeasons.winter))||activities.find(a=>a.id===taskFallback[loc]),button=$('#roomTaskBtn');button.hidden=!started||!!modal||!!stairTravel||!current;
- if(current){button.dataset.activity=current.id;button.textContent=current.name}
+ const taskFallback={'Лестничная башня':'ladder','Тронный зал':'count','Ванная':'cleaning','Снежный балкон':'chain'},outdoor=floorLevel===0&&['Двор замка','Зимний лес','Большой каток','Роллердром','Конный турнир'].includes(loc),task=outdoor?outdoorTaskAt(avatar.position,{rink:RINK,race:RACE_YARD,scale:ROOM_SCALE,stations:stationSigns,winter:worldSeasons.winter}):null;const current=outdoor?activities.find(a=>a.id===task):activities.find(a=>a.room===loc&&(a.id!=='tree'||worldSeasons.winter))||activities.find(a=>a.id===taskFallback[loc]),button=$('#roomTaskBtn');button.hidden=!started||!!modal||!!stairTravel||!!rinkController?.active||!!raceController?.active||!!fortressController?.active||!current;
+ if(current){button.dataset.activity=current.id;button.textContent=current.name}else{delete button.dataset.activity;button.textContent='';}
  let stationDistance=2.7/ROOM_SCALE;
  stationSigns.forEach(({a,p,sprite},i)=>{if(a.id==='tree'&&!worldSeasons.winter){sprite.visible=false;return;}sprite.visible=p.floor===floorLevel&&!stairTravel;sprite.position.y=p.y+p.floor*FLOOR_HEIGHT+Math.sin(time*1.6+i)*.08;const distance=Math.hypot(avatar.position.x-p.x,avatar.position.z-p.z);if(started&&!modal&&!stairTravel&&nearest<200&&nearest!==6&&p.floor===floorLevel&&distance<stationDistance){stationDistance=distance;nearest=100+activities.findIndex(item=>item.id===a.id);}});
 
