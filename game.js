@@ -10,7 +10,7 @@ import {initIceRink,RINK} from './ice-rink.js?v=racket-natural-2';
 import {initDifferenceGame} from './difference-game.js?v=new-stories-1';
 import {buildArtGallery} from './art-gallery-room.js?v=whole-scenes-1';
 import {initSnowFortress} from './snow-fortress.js?v=side-build-2';
-import {initColoringGame} from './coloring-game.js?v=creative-world-1';
+import {initColoringGame} from './coloring-game.js?v=closed-regions-1';
 import {initHorseTournament} from './horse-tournament.js?v=yard-controls-2';
 import {initJigsawGame} from './jigsaw-game.js?v=creative-world-1';
 import {activityStations} from './activity-stations.js?v=yard-1';
@@ -33,8 +33,8 @@ import {initUIFit} from './ui-fit.js?v=paint-safe-2';
 import {characterCatalog,createCharacter,disposeCharacter,animateCharacter} from './characters.js?v=rounded-graphics-1';
 
 import {icon,roomIcon} from './ui-art.js?v=oral-repair-1';
-import {activities,positions} from './speech-data.js?v=cake-kitchen-2';
-import {initSpeech} from './speech.js?v=new-stories-2';
+import {activities,positions} from './speech-data.js?v=coloring-six-1';
+import {initSpeech} from './speech.js?v=coloring-six-1';
 
 let careController=null,fortressController=null,coloringController=null,raceController=null,differenceController=null,rinkController=null;
 initActivitySpace();

@@ -547,7 +547,7 @@ export function makeRounds(activity,position='both'){
  });
 }
 
-activities.push({id:'coloring',name:'Новогодние раскраски',room:'Детская',place:8,mode:'coloring',explore:3,description:'Выбирай цвета и раскрашивай новогодние картинки.'},{id:'race',name:'Конный турнир',room:'Двор замка',place:18,mode:'race',creative:true,description:'Открывай картинки и помоги своему герою выиграть догонялки.'});
+activities.push({id:'coloring',name:'Мастерская раскрасок',room:'Детская',place:8,mode:'coloring',explore:6,description:'Выбирай цвета и раскрашивай шесть разных историй.'},{id:'race',name:'Конный турнир',room:'Двор замка',place:18,mode:'race',creative:true,description:'Открывай картинки и помоги своему герою выиграть догонялки.'});
 
 activities.push({id:'fortress',name:'Снежная крепость',room:'Двор замка',place:15,mode:'fortress',creative:true,description:'Строй разноцветную крепость прямо в зимнем дворе.'},{id:'differences',name:'Найди отличия',room:'Картинная галерея',place:16,mode:'differences',description:'Сравни две картины и найди пять отличий.'},{id:'rink',name:'Большой каток',room:'Двор замка',place:17,mode:'rink',creative:true,description:'Катайся по льду, собирай картинки и называй слова.'});
 

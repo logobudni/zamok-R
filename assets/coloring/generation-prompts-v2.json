@@ -1,0 +1,21 @@
+{
+  "tool": "built-in imagegen",
+  "prompts": [
+    {
+      "file": "animals-v2",
+      "prompt": "Use case: precise-object-edit. Repair the supplied black and white coloring page for a digital bucket-fill game. Preserve the exact scene, character poses and composition: lynx left, cow right, bird, Christmas tree, gifts and garden. CRITICAL: close both outer eye outlines of the lynx completely, especially the gap on the left side of its left eye and on the upper part of its right eye. Make each white sclera a fully enclosed region separate from its face. Repair other accidentally broken boundaries between distinct objects, including cow eyes, scarf and body, paws. Keep friendly expression, bold smooth black strokes, pure white fill everywhere, no grey, no color, no shading, no new objects."
+    },
+    {
+      "file": "ocean",
+      "prompt": "Use case: illustration-story. Asset: square high resolution children's digital bucket-fill coloring page. Pure white background, pure black smooth bold uniform ink contours, no color, no grey shading, no hatching, no text, no watermark. Attractive professional friendly drawing, large easy-to-color shapes, some charming details. CRITICAL every colorable shape must have a completely closed uninterrupted outline. Eyes have fully closed outer ovals around white sclera and black pupils, no gaps. No disconnected strokes at junctions. Leave a clean margin. Scene: cheerful underwater world with a large friendly sea turtle swimming near a crab on the sandy seabed, two distinct fish, a seashell, branching coral and seaweed. Bubbles are closed circles. Clear separation between every animal and plant. Balanced coherent scene, no Christmas objects."
+    },
+    {
+      "file": "farm",
+      "prompt": "Use case: illustration-story. Asset: square high resolution children's digital bucket-fill coloring page. Pure white background, pure black smooth bold uniform ink contours, no color, no grey shading, no hatching, no text, no watermark. Attractive professional friendly drawing, large easy-to-color shapes, some charming details. CRITICAL every colorable shape must have a completely closed uninterrupted outline. Eyes have fully closed outer ovals around white sclera and black pupils, no gaps. No disconnected strokes at junctions. Leave a clean margin. Scene: a friendly farmer with a straw hat next to a tractor and a small barn, a carrot patch in the foreground, a rooster on a fence. Sunny country farm, rolling hills and two clouds. Tractor wheels have fully enclosed concentric rings. Coherent perspective and natural anatomy. No Christmas objects."
+    },
+    {
+      "file": "bakery",
+      "prompt": "Use case: illustration-story. Asset: square high resolution children's digital bucket-fill coloring page. Pure white background, pure black smooth bold uniform ink contours, no color, no grey shading, no hatching, no text, no watermark. Attractive professional friendly drawing, large easy-to-color shapes, some charming details. CRITICAL every colorable shape must have a completely closed uninterrupted outline. Eyes have fully closed outer ovals around white sclera and black pupils, no gaps. No disconnected strokes at junctions. Leave a clean margin. Scene: a cheerful bear pastry chef wearing apron and chef hat in a bakery, decorating a cake on a kitchen worktop. Separate bowl of berries, rolling pin and croissants, a small oven in background, shelves with three jars. Clearly separate objects, logical cozy kitchen. Cake has fully closed icing and layers. No Christmas objects."
+    }
+  ]
+}

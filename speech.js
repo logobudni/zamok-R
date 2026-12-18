@@ -1,6 +1,6 @@
 import {mountPuzzle,puzzleWords} from './speech-puzzles.js?v=castle-refresh-1';
 import {icon,taskIcon} from './ui-art.js?v=oral-repair-1';
-import {activities,positions,wordById,makeRounds,countPhrase,poolFor,STEP_COUNT} from './speech-data.js?v=cake-kitchen-2';
+import {activities,positions,wordById,makeRounds,countPhrase,poolFor,STEP_COUNT} from './speech-data.js?v=coloring-six-1';
 import {picture} from './speech-art.js?v=oral-repair-1';
 const $=s=>document.querySelector(s),KEY='snow-crown-speech-v1';
 const textR=s=>s.replace(/[рР]/g,c=>`<em>${c}</em>`);
